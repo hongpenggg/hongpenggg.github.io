@@ -5,7 +5,7 @@ import App from '../../src/App';
 import { PROJECTS } from '../../src/content/projects';
 
 // The board needs WebGL; these tests are about the page around it.
-vi.mock('../../src/lib/board', () => ({ useBoard: () => {} }));
+vi.mock('../../src/lib/board', () => ({ useBoard: () => 'off' }));
 
 const row = (id: string) => {
   const li = document.querySelector<HTMLElement>(`li[data-project="${id}"]`)!;

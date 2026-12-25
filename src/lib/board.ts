@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { BoardTheme, Pinboard } from '../board/Pinboard';
 import { HERO_SHAFT, type Project } from '../content/projects';
 import type { Theme } from './theme';
@@ -18,9 +18,12 @@ function boardTheme(theme: Theme): BoardTheme {
   };
 }
 
+export type BoardStatus = 'starting' | 'on' | 'off';
+
 export function useBoard(refs: BoardRefs, theme: Theme, reducedMotion: boolean, active: Project) {
   const board = useRef<Pinboard | null>(null);
   const latest = useRef({ theme, reducedMotion, active });
+  const [status, setStatus] = useState<BoardStatus>('starting');
 
   useEffect(() => {
     latest.current = { theme, reducedMotion, active };
@@ -30,7 +33,10 @@ export function useBoard(refs: BoardRefs, theme: Theme, reducedMotion: boolean, 
     let cancelled = false;
     let timer = 0;
     const root = document.documentElement;
-    const off = () => delete root.dataset.board;
+    const off = () => {
+      delete root.dataset.board;
+      if (!cancelled) setStatus('off');
+    };
 
     const start = async () => {
       const [{ createPinboard }] = await Promise.all([
@@ -51,10 +57,12 @@ export function useBoard(refs: BoardRefs, theme: Theme, reducedMotion: boolean, 
         reducedMotion: now.reducedMotion,
         onReady: () => {
           root.dataset.board = 'on';
+          setStatus('on');
         },
         onLost: off,
       });
-      board.current?.setEmblem(now.active.id, now.active.shaft);
+      if (board.current) board.current.setEmblem(now.active.id, now.active.shaft);
+      else off();
     };
 
     const frame = requestAnimationFrame(() => {
@@ -83,4 +91,6 @@ export function useBoard(refs: BoardRefs, theme: Theme, reducedMotion: boolean, 
   useEffect(() => {
     board.current?.setReducedMotion(reducedMotion);
   }, [reducedMotion]);
+
+  return status;
 }

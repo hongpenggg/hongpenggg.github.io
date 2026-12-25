@@ -98,7 +98,7 @@ html[data-board='on'] .hero-name {
 .hero-copy {
   display: grid;
   grid-template-columns: 7fr 5fr;
-  align-items: end;
+  align-items: start;
   gap: 1.5rem clamp(2rem, 6vw, 6rem);
   padding-bottom: clamp(2rem, 6svh, 4rem);
 }
@@ -156,10 +156,6 @@ html[data-board='on'] .hero-name {
   width: auto;
   max-height: var(--stage-height);
   border-radius: var(--radius);
-}
-
-html[data-board='on'] .stage-shot {
-  display: none;
 }
 
 .stage-caption {
@@ -430,6 +426,10 @@ html[data-board='on'] .stage-shot {
     align-items: flex-start;
     gap: 0;
     padding-block: 0.625rem;
+    scroll-margin-top: calc(36svh + 0.5rem);
+  }
+
+  .project-links a {
     scroll-margin-top: calc(36svh + 0.5rem);
   }
 

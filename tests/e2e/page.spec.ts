@@ -63,3 +63,22 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     expect(overflow).toEqual({ page: 0, wide: [] });
   });
 }
+
+for (const id of ['work', 'about', 'contact']) {
+  test(`a link to #${id} opens at that section`, async ({ page }) => {
+    await page.goto(`/#${id}`);
+    await expect(page.locator(`#${id}`).getByRole('heading', { level: 2 })).toBeInViewport();
+  });
+}
+
+test('serves the documents and share image', async ({ request }) => {
+  for (const [path, type] of [
+    ['/cv.pdf', 'application/pdf'],
+    ['/troopdrop-paper.pdf', 'application/pdf'],
+    ['/og.png', 'image/png'],
+    ['/favicon.svg', 'image/svg+xml'],
+  ] as const) {
+    const response = await request.get(path);
+    expect(response.headers()['content-type'], path).toContain(type);
+  }
+});

@@ -323,8 +323,9 @@ export function createPinboard(o: BoardOptions): Pinboard | null {
   function relayout(): void {
     needsLayout = false;
     sizeCanvas();
-    const n = window.innerWidth >= 900 ? 9000 : 4400;
     const h = o.hero.getBoundingClientRect();
+    // The one-line word needs the finer grid, however narrow the window is.
+    const n = window.innerWidth >= 900 || !isPortrait(h.width, h.height) ? 9000 : 4400;
     const s = o.stage.getBoundingClientRect();
     if (
       n === st.n &&
@@ -450,6 +451,8 @@ export function createPinboard(o: BoardOptions): Pinboard | null {
         if (off > -3 && off < 3) h += Math.exp(-off * off) * 0.5 * (1 - age / RIPPLE_LIFE);
       }
       h = clamp(h, 0, 1.15);
+      // Pins sink and lose their colour in flight, so text they pass behind stays readable.
+      if (e > 0 && e < 1) h *= 1 - 0.96 * smoothstep(0, 0.4, Math.sin(Math.PI * e));
       shown[i] = h;
 
       const o8 = i * FLOATS;

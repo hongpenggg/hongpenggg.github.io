@@ -7,7 +7,7 @@ an impression of whatever is pressed into it, with 9,000 pins (4,400 on a phone)
 
 - On load, the pins rise to spell "Hongpeng".
 - The pointer raises the pins under it. A press sends a ripple through the board.
-- As you scroll to the work, the same pins fly into a disc and take the shape of each project's emblem.
+- As you scroll to the work, the pins turn silver, fly into a disc, and rise in colour in the shape of each project's emblem.
 
 The pins have pale caps and vividly coloured shafts. A flat board is silver; **colour appears only where something
 has been raised**. That is the whole colour system: a quiet page, and colour that comes from the work.

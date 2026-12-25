@@ -6,6 +6,8 @@ import { ProjectRow } from './ProjectRow';
 
 interface WorkProps {
   stage: RefObject<HTMLDivElement | null>;
+  /** Show the active project's screenshot because the board cannot run. */
+  fallback: boolean;
   active: Project;
   openId: Project['id'] | null;
   onActivate: (project: Project) => void;
@@ -14,7 +16,7 @@ interface WorkProps {
 
 const STACKED = '(max-width: 53.99rem)';
 
-export function Work({ stage, active, openId, onActivate, onOpen }: WorkProps) {
+export function Work({ stage, fallback, active, openId, onActivate, onOpen }: WorkProps) {
   const list = useRef<HTMLUListElement>(null);
   const stacked = useMediaQuery(STACKED);
   const touch = useMediaQuery('(hover: none)');
@@ -22,7 +24,8 @@ export function Work({ stage, active, openId, onActivate, onOpen }: WorkProps) {
 
   // On small screens rows pass under the sticky stage. The list is clipped there, because
   // painting a cover over it would also cover the fixed canvas the stage shows.
-  // On touch screens the row in the middle of the space below the stage becomes active.
+  // On touch screens the active row follows the scroll: the first row as the list arrives, the
+  // last as it leaves. An open row that fills most of the space keeps the stage.
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -38,13 +41,18 @@ export function Work({ stage, active, openId, onActivate, onOpen }: WorkProps) {
       if (!follow) return;
       // Keyboard focus outranks the scroll position.
       if (ul.querySelector(':focus-visible')) return;
-      const middle = (top + window.innerHeight) / 2;
-      if (box.bottom < top || box.top > window.innerHeight) return;
+      const bottom = window.innerHeight;
+      if (box.bottom < top || box.top > bottom) return;
+      const travel = Math.max(1, box.height - (bottom - top));
+      const progress = Math.min(1, Math.max(0, (top - box.top) / travel));
+      const probe = Math.max(top, box.top) + progress * (bottom - Math.max(top, box.top));
       let best = 0;
       let distance = Infinity;
       Array.from(ul.children).forEach((row, index) => {
         const rect = row.getBoundingClientRect();
-        const d = middle < rect.top ? rect.top - middle : Math.max(0, middle - rect.bottom);
+        const shown = Math.min(rect.bottom, bottom) - Math.max(rect.top, top);
+        const fills = row.hasAttribute('data-open') && shown > (bottom - top) / 2;
+        const d = fills ? -1 : Math.max(0, rect.top - probe, probe - rect.bottom);
         if (d < distance) {
           distance = d;
           best = index;
@@ -97,12 +105,14 @@ export function Work({ stage, active, openId, onActivate, onOpen }: WorkProps) {
       <div className="work-grid">
         <div className="stage">
           <div className="stage-slot" data-testid="stage-slot" ref={stage}>
-            <Picture
-              className="stage-shot"
-              name={active.id}
-              alt=""
-              sizes="(min-width: 54rem) 40vw, 92vw"
-            />
+            {fallback && (
+              <Picture
+                className="stage-shot"
+                name={active.id}
+                alt=""
+                sizes="(min-width: 54rem) 40vw, 92vw"
+              />
+            )}
           </div>
           <p className="stage-caption" aria-hidden="true">
             {active.summary}

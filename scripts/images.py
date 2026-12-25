@@ -51,10 +51,10 @@ def fraction(image: Image.Image, left: float, top: float, width: float, ratio: f
 
 
 def write(
-    image: Image.Image, folder: str, name: str, manifest: dict, quality: int = 78
+    image: Image.Image, folder: str, name: str, manifest: dict, quality: int = 78, sizes: tuple = WIDTHS
 ) -> None:
     (OUT / folder).mkdir(parents=True, exist_ok=True)
-    widths = sorted({min(width, image.width) for width in WIDTHS})
+    widths = sorted({min(width, image.width) for width in sizes})
     for width in widths:
         height = round(image.height * width / image.width)
         resized = image.resize((width, height), Image.Resampling.LANCZOS)
@@ -76,7 +76,9 @@ def main() -> None:
     for name, source in PHONES.items():
         write(phone(load(source)), "projects", name, manifest)
     write(fraction(load("troopdrop.jpg"), 0, 0.34, 1, 1.6), "projects", "troopdrop", manifest)
-    write(fraction(load("hongpeng.jpeg"), 0.17, 0.14, 0.58, 0.8), "portrait", "portrait", manifest, quality=68)
+    # Foliage compresses badly, so the portrait gets smaller sizes and a lower quality.
+    portrait = fraction(load("hongpeng.jpeg"), 0.17, 0.14, 0.58, 0.8)
+    write(portrait, "portrait", "portrait", manifest, quality=52, sizes=(560, 1080))
     (OUT / "images.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 

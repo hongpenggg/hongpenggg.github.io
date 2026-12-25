@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -22,7 +22,13 @@ export default function App() {
   const [openId, setOpenId] = useState<Project['id'] | null>(null);
   const activate = useCallback((project: Project) => setActive(project), []);
 
-  useBoard(refs, theme, reducedMotion, active);
+  const board = useBoard(refs, theme, reducedMotion, active);
+
+  // The browser looks for the hash target before React has rendered it.
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: 'instant' });
+  }, []);
 
   return (
     <>
@@ -37,6 +43,7 @@ export default function App() {
         <main>
           <Work
             stage={stage}
+            fallback={board === 'off'}
             active={active}
             openId={openId}
             onActivate={activate}

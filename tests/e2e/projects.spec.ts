@@ -64,3 +64,39 @@ test('the keyboard reaches every project in order and opens one', async ({ page 
   await page.keyboard.press('Tab');
   await expect(page.locator(`#project-${last} :focus`)).toHaveCount(1);
 });
+
+test('on touch screens the first project shows first and the last one last', async ({
+  page,
+  hasTouch,
+}) => {
+  test.skip(!hasTouch, 'Pointer devices use hover');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openSite(page);
+  await boardReady(page);
+  const ids = await projectIds(page);
+
+  await page.locator('#work').evaluate((el) => el.scrollIntoView());
+  await expect(board(page)).toHaveAttribute('data-emblem', ids[0]!);
+  await projectButton(page, ids.at(-1)!).evaluate((el) => el.scrollIntoView({ block: 'end' }));
+  await expect(board(page)).toHaveAttribute('data-emblem', ids.at(-1)!);
+});
+
+test('keyboard focus is never hidden under the sticky disc', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The disc only overlaps the list on narrow screens');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openSite(page);
+  const ids = await projectIds(page);
+  await projectButton(page, ids[2]!).focus();
+  await page.keyboard.press('Enter');
+  await projectButton(page, ids.at(-1)!).focus();
+
+  const target = page.locator(`#project-${ids[2]} a`).last();
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('Shift+Tab');
+    if (await target.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(target).toBeFocused();
+  const link = (await target.boundingBox())!;
+  const disc = (await page.getByTestId('stage-slot').boundingBox())!;
+  expect(link.y).toBeGreaterThanOrEqual(disc.y + disc.height);
+});
