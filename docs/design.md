@@ -54,6 +54,7 @@ On phones the disc is sticky at the top of the work section and the list scrolls
 
 - All content is real HTML. Without WebGL the name is set in type and the disc is replaced by the project's screenshot.
 - `prefers-reduced-motion`: no load sweep, no ripple; the board jumps to each state.
+- On a machine too slow to animate the board (under about 14 frames a second), it switches to that same calm mode.
 - The board draws only while something is moving. An idle page uses no GPU.
 - Keyboard: focusing a project does what hovering does; Enter opens it. Visible focus throughout.
 - Budgets (gzip): JavaScript 95 kB, CSS 12 kB. First load without opening a project under 500 kB.

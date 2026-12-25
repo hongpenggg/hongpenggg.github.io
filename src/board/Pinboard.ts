@@ -61,6 +61,8 @@ const SPREAD = 0.38;
 const SWEEP = 1.0;
 const RIPPLE_LIFE = 0.9;
 const SEGMENTS = 10;
+// Below about 14 frames a second the motion hurts more than it helps.
+const SLOW_MS = 70;
 const FLOATS = 8;
 
 /** Colour that eases from its current value to a new one. */
@@ -278,6 +280,7 @@ export function createPinboard(o: BoardOptions): Pinboard | null {
   let needsLayout = true;
   let cleared = false;
   let switchEnd = 0;
+  let frameMs = 16;
 
   const pointer = { x: -1e4, y: -1e4, at: -1e4, inside: false, strength: 0, px: 0, py: 0 };
   const ripples: { x: number; y: number; born: number }[] = [];
@@ -548,6 +551,11 @@ export function createPinboard(o: BoardOptions): Pinboard | null {
     raf = 0;
     if (dead || lost || !res) return;
     const dt = last ? Math.min((ms - last) / 1000, 1 / 30) : 1 / 60;
+    if (last && !reduced) {
+      // A running average, so one long task does not count as a slow machine.
+      frameMs = lerp(frameMs, Math.min(ms - last, 250), 0.12);
+      if (frameMs > SLOW_MS) reduceMotion(true);
+    }
     last = ms;
     if (needsLayout) relayout();
     sizeCanvas();
@@ -587,6 +595,19 @@ export function createPinboard(o: BoardOptions): Pinboard | null {
       // A resting pointer still has to let go after two seconds.
       const rest = pointer.at + 2 - performance.now() / 1000;
       if (pointer.strength > 0 && rest > 0) timer = window.setTimeout(wake, rest * 1000 + 30);
+    }
+  }
+
+  function reduceMotion(v: boolean): void {
+    reduced = v;
+    frameMs = 16;
+    if (v) {
+      ripples.length = 0;
+      pointer.inside = false;
+      pointer.strength = 0;
+      clock = Math.max(clock, SWEEP + 1);
+      st.switchAt.fill(0);
+      switchEnd = 0;
     }
   }
 
@@ -723,15 +744,7 @@ export function createPinboard(o: BoardOptions): Pinboard | null {
       wake();
     },
     setReducedMotion(v) {
-      reduced = v;
-      if (v) {
-        ripples.length = 0;
-        pointer.inside = false;
-        pointer.strength = 0;
-        clock = Math.max(clock, SWEEP + 1);
-        st.switchAt.fill(0);
-        switchEnd = 0;
-      }
+      reduceMotion(v);
       wake();
     },
     destroy() {

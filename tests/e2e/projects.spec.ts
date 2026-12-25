@@ -43,6 +43,8 @@ test('a project opens by click or tap, and only one stays open', async ({ page, 
 });
 
 test('the keyboard reaches every project in order and opens one', async ({ page }) => {
+  // Tab order is the subject here, and drawing every emblem in software is slow.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openSite(page);
   const ids = await projectIds(page);
   const focusedProject = () =>
