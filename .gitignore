@@ -43,3 +43,6 @@ temp/
 # package-lock.json
 # yarn.lock
 # pnpm-lock.yaml
+# Test output
+playwright-report/
+test-results/
