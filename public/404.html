@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found - Hongpeng Wei</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <style>
+      :root {
+        --ground: #e2e6e9;
+        --ink: #141a22;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --ground: #20252d;
+          --ink: #edf1f4;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme='dark'] {
+        --ground: #20252d;
+        --ink: #edf1f4;
+        color-scheme: dark;
+      }
+      body {
+        display: grid;
+        align-content: center;
+        min-height: 100svh;
+        margin: 0;
+        padding: 0 clamp(1.25rem, 6vw, 6rem);
+        box-sizing: border-box;
+        background: var(--ground);
+        color: var(--ink);
+        font:
+          1.0625rem/1.6 system-ui,
+          sans-serif;
+      }
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2.5rem, 7vw, 5.5rem);
+        line-height: 1.05;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.25em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>There is nothing at this address. <a href="/">Go to the home page</a>.</p>
+    </main>
+  </body>
+</html>
