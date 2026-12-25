@@ -1,0 +1,31 @@
+:root {
+  --ground: #e2e6e9;
+  --cap: #f6f8f9;
+  --ink: #141a22;
+  --ink-soft: #48525e;
+  --line: #bcc5cc;
+  --shaft-a: #d9123f;
+  --shaft-b: #ff8a1e;
+
+  --text: 1.0625rem;
+  --lead: 1.375rem;
+  --small: 0.9375rem;
+  --title: clamp(1.6rem, min(3.1vw, 4.8svh), 3.1rem);
+  --heading: clamp(2.5rem, 6vw, 5.5rem);
+
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --section: clamp(5rem, 14svh, 10rem);
+  --radius: 6px;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --ground: #20252d;
+  --cap: #3a424e;
+  --ink: #edf1f4;
+  --ink-soft: #a9b4c0;
+  --line: #424b57;
+
+  color-scheme: dark;
+}

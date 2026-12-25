@@ -1,0 +1,96 @@
+{
+  "playground": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 916
+  },
+  "phoenix": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 916
+  },
+  "echoes": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 821
+  },
+  "scentworld": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 815
+  },
+  "consigliere": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 918
+  },
+  "bbb": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 816
+  },
+  "arcana": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 821
+  },
+  "landing": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 813
+  },
+  "towok": {
+    "widths": [
+      676
+    ],
+    "width": 676,
+    "height": 1254
+  },
+  "traineffective": {
+    "widths": [
+      668
+    ],
+    "width": 668,
+    "height": 1254
+  },
+  "troopdrop": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 900
+  },
+  "portrait": {
+    "widths": [
+      720,
+      1440
+    ],
+    "width": 1440,
+    "height": 1800
+  }
+}

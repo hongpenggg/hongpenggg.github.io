@@ -1,56 +1,37 @@
-# Hongpeng Wei - Portfolio Website
+# Hongpeng Wei's portfolio
 
-My personal portfolio website built with React, Vite, and TypeScript.
+The source for [hongpenggg.github.io](https://hongpenggg.github.io): a single page built with React,
+Vite, strict TypeScript, plain CSS and a WebGL2 pin board. The design and engineering plan is in
+[docs/design.md](docs/design.md).
 
-## 🚀 Live Demo
+## Commands
 
-Visit: [https://hongpenggg.github.io](https://hongpenggg.github.io)
+Run `npm ci` once, then:
 
-## 🛠️ Technologies Used
+| Command             | What it does                            |
+| ------------------- | --------------------------------------- |
+| `npm run dev`       | Start the development server            |
+| `npm run build`     | Build the site into `dist`              |
+| `npm run preview`   | Serve the built site locally            |
+| `npm run lint`      | Run ESLint                              |
+| `npm run typecheck` | Check types                             |
+| `npm test`          | Run the unit tests                      |
+| `npm run test:e2e`  | Run the browser and accessibility tests |
 
-- **React 19** - UI library
-- **Vite** - Build tool and dev server
-- **TypeScript** - Type safety
-- **Lucide React** - Icon library
+## Adding a project
 
-## 📦 Installation & Development
+1. Put its screenshot in `.github/assets` and add it to `SCREENSHOTS` (or `PHONES`) in
+   `scripts/images.py`.
+2. Run `python3 scripts/images.py` (needs Pillow). It writes the WebP files and
+   `src/assets/images.json`; commit both.
+3. Add the id to `EmblemId` in `src/board/Pinboard.ts` and draw its emblem in `src/board/emblems.ts`.
+4. Add the entry to `src/content/projects.ts`. The order there is the order on the page.
 
-### Prerequisites
-- Node.js (v20 or higher)
-- npm
+Files in `.github/assets` are linked from outside this site, so do not move or rename them.
 
-### Setup
+## Deployment
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/hongpenggg/hongpenggg.github.io.git
-   cd hongpenggg.github.io
-   ```
+Pull requests run the checks in `.github/workflows/ci.yml`. A push to `master` runs the same checks
+and, if they pass, deploys `dist` to GitHub Pages.
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run development server:
-   ```bash
-   npm run dev
-   ```
-   The site will be available at `http://localhost:3000`
-
-4. Build for production:
-   ```bash
-   npm run build
-   ```
-
-## 🚀 Deployment
-
-The site is automatically deployed to GitHub Pages via GitHub Actions whenever changes are pushed to the `master` branch.
-
-### Manual Deployment
-
-You can also trigger a deployment manually from the Actions tab in the GitHub repository.
-
-## 📝 License
-
-© Hongpeng Wei, 2026. All rights reserved.
+© Hongpeng Wei. All rights reserved.
